@@ -35,6 +35,37 @@
 //! // q + r is the third hex direction, also one unit long.
 //! assert!(((q + r).length() - 1.0).abs() < 1e-6);
 //! ```
+//!
+//! # Mixing spaces does not compile
+//!
+//! Vector arithmetic needs both vectors to be in the same space:
+//!
+//! ```compile_fail,E0277
+//! use isomancy_math::{HexSpace2D, OrthSpace, Vector};
+//!
+//! let hex = Vector::<HexSpace2D, 2>::new(1.0, 0.0);
+//! let orth = Vector::<OrthSpace<2>, 2>::new(1.0, 0.0);
+//! let _ = hex + orth;
+//! ```
+//!
+//! A transform only accepts vectors of the space it starts from:
+//!
+//! ```compile_fail,E0277
+//! use isomancy_math::{Dot, HexSpace2D, Matrix, OrthSpace, Transform, Vector};
+//!
+//! let to_orth = Transform::<HexSpace2D, OrthSpace<2>, 2, 2>::new(Matrix::IDENTITY);
+//! let orth = Vector::<OrthSpace<2>, 2>::new(1.0, 0.0);
+//! let _: Vector<OrthSpace<2>, 2> = to_orth.dot(&orth);
+//! ```
+//!
+//! Composed transforms must meet in the same space:
+//!
+//! ```compile_fail,E0277
+//! use isomancy_math::{Dot, HexSpace2D, Matrix, OrthSpace, Transform};
+//!
+//! let to_orth = Transform::<HexSpace2D, OrthSpace<2>, 2, 2>::new(Matrix::IDENTITY);
+//! let _: Transform<HexSpace2D, OrthSpace<2>, 2, 2> = to_orth.dot(&to_orth);
+//! ```
 
 #![warn(missing_docs)]
 
