@@ -83,7 +83,9 @@ impl<S: Space<2>> Eq for Rotation2D<S> {}
 /// as a Rodrigues vector: its direction is the axis, its length the angle in
 /// radians.
 ///
-/// Positive angles follow the right-hand rule about the axis. Build one with
+/// Positive angles follow the right-hand rule about the axis in the reference
+/// frame, even if `S` is left-handed. [`Vector::cross`] differs: it follows
+/// the handedness of `S`. Build one with
 /// [`from_radians`](Rotation3D::from_radians) or directly from a Rodrigues
 /// vector via [`From`]; apply it through
 /// [`to_transform`](Rotation3D::to_transform).

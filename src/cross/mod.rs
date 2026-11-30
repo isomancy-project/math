@@ -6,8 +6,14 @@ impl<S: Space<3>> Vector<S, 3> {
     /// The cross product `self × rhs`, measured with the metric of `S`.
     ///
     /// The result is perpendicular to both inputs (in the metric of `S`), its
-    /// length is the area of the parallelogram they span, and the three form a
-    /// right-handed system. In a skewed basis this is not the textbook
+    /// length is the area of the parallelogram they span, and its direction
+    /// follows the handedness of `S`: `X × Y` points to the `Z` side of the
+    /// plane spanned by `X` and `Y`. In a left-handed space (`BASIS` has a
+    /// negative determinant) the result is therefore the negative of the
+    /// right-handed geometric cross product. [`Rotation3D`](crate::Rotation3D)
+    /// differs: it always follows the right-hand rule in the reference frame.
+    ///
+    /// In a skewed basis this is not the textbook
     /// component formula: that is corrected by `√det G · G⁻¹`, with `G` the
     /// Gram matrix of `S`. For the hex axes, `q × r` points straight up with
     /// length `√3/2`.
