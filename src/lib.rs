@@ -56,6 +56,11 @@ mod mul;
 mod neg;
 mod sub;
 
+#[cfg(test)]
+mod test_utils;
+#[cfg(test)]
+mod tests;
+
 use operations as op;
 
 pub use dot::Dot;

@@ -18,3 +18,6 @@ impl<const M: usize> Inv for Matrix<M, M> {
         self.inverse()
     }
 }
+
+#[cfg(test)]
+mod tests;

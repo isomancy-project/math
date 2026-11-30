@@ -168,3 +168,6 @@ impl<S: Space<3>> From<[f32; 3]> for Rotation3D<S> {
         Self(Vector::from(v))
     }
 }
+
+#[cfg(test)]
+mod tests;

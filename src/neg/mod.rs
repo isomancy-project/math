@@ -17,3 +17,6 @@ impl<const M: usize, const N: usize> Neg for Matrix<M, N> {
         0.0 - self
     }
 }
+
+#[cfg(test)]
+mod tests;

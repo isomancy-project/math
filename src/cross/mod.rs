@@ -40,3 +40,6 @@ fn simple_cross<S: Space<3>>(u: &Vector<S, 3>, v: &Vector<S, 3>) -> Vector<S, 3>
 
     Vector::<S, 3>::new(x, y, z)
 }
+
+#[cfg(test)]
+mod tests;

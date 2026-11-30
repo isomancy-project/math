@@ -75,3 +75,6 @@ impl<SFrom: Space<N>, STo: Space<M>, const M: usize, const N: usize> Dot<Vector<
         mat.dot(&rhs.to_matrix()).to_vectors::<STo>()[0]
     }
 }
+
+#[cfg(test)]
+mod tests;

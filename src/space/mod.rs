@@ -89,3 +89,6 @@ impl Homogeneous<4> for HexSpaceFull {}
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct OrthSpace<const N: usize>;
 impl<const N: usize> Space<N> for OrthSpace<N> {}
+
+#[cfg(test)]
+mod tests;

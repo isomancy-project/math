@@ -441,3 +441,6 @@ impl<'a, S: Space<L>, const L: usize> Sum<&'a Self> for Vector<S, L> {
         iter.fold(Self::ZERO, |acc, item| acc + *item)
     }
 }
+
+#[cfg(test)]
+mod tests;

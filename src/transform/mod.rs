@@ -205,3 +205,6 @@ impl<SFrom: Space<N>, STo: Space<M>, const M: usize, const N: usize> AsRef<Matri
         &self.m
     }
 }
+
+#[cfg(test)]
+mod tests;

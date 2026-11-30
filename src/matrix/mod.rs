@@ -343,3 +343,6 @@ impl<const M: usize, const N: usize> PartialEq for Matrix<M, N> {
 }
 
 impl<const M: usize, const N: usize> Eq for Matrix<M, N> {}
+
+#[cfg(test)]
+mod tests;

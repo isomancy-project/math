@@ -77,3 +77,6 @@ impl<const M: usize, const N: usize> SubAssign<f32> for Matrix<M, N> {
         *self = *self - rhs;
     }
 }
+
+#[cfg(test)]
+mod tests;
