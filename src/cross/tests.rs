@@ -1,11 +1,36 @@
 //! `Vector::cross` in orthonormal and hex space.
 
 use crate::{
-    consts::{FRAC_1_SQRT_3, FRAC_2_SQRT_3, SQRT_3},
-    ConstZero,
+    consts::{FRAC_1_SQRT_3, FRAC_2_SQRT_3, FRAC_PI_2, SQRT_3},
+    ConstZero, Dot, Matrix, OrthSpace, Rotation3D, Space, Transform, Vector,
 };
 
 use crate::test_utils::{assert_close, H3, O3};
+
+/// Orthonormal, but left-handed: z is mirrored.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Mirrored;
+impl Space<3> for Mirrored {
+    const BASIS: Matrix<3, 3> = Matrix::new([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]]);
+}
+
+/// The hex basis with its height axis mirrored: skewed and left-handed.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct MirroredHex;
+impl Space<3> for MirroredHex {
+    const BASIS: Matrix<3, 3> =
+        Matrix::new([[1.0, 0.0, 0.0], [-0.5, SQRT_3 / 2.0, 0.0], [0.0, 0.0, -1.0]]);
+}
+
+/// Assert that the cross product in the left-handed `S` is the negative of
+/// the right-handed one in the reference frame.
+fn assert_cross_is_flipped<S: Space<3>>(to_orth: Transform<S, OrthSpace<3>, 3, 3>) {
+    let u = Vector::<S, 3>::new(1.0, 2.0, 3.0);
+    let v = Vector::<S, 3>::new(3.0, 2.0, 1.0);
+    let right_handed = to_orth.dot(&u).cross(&to_orth.dot(&v));
+
+    assert_close(to_orth.dot(&u.cross(&v)), -right_handed);
+}
 
 const X: O3 = O3::new(1.0, 0.0, 0.0);
 const Y: O3 = O3::new(0.0, 1.0, 0.0);
@@ -61,4 +86,23 @@ fn hex_cross() {
 
     assert_close(u.cross(&v), [0.0, 4.0 * SQRT_3, -2.0 * SQRT_3]);
     assert_close(v.cross(&u), -u.cross(&v));
+}
+
+#[test]
+fn cross_follows_the_handedness_of_the_space() {
+    const { assert!(Mirrored::IS_ORTHONORMAL) };
+    const { assert!(!MirroredHex::IS_ORTHONORMAL) };
+
+    assert_cross_is_flipped::<Mirrored>(Transform::new(Matrix::IDENTITY));
+    assert_cross_is_flipped::<MirroredHex>(Transform::new(Matrix::IDENTITY));
+}
+
+#[test]
+fn rotation_follows_the_reference_frame_unlike_cross() {
+    type V = Vector<Mirrored, 3>;
+    // Mirrored z points down, so a right-handed quarter turn takes y to x.
+    let turn = Rotation3D::<Mirrored>::from_radians(V::Z, FRAC_PI_2).to_transform();
+
+    assert_close(turn.dot(&V::Y), V::X);
+    assert_eq!(V::Z, V::X.cross(&V::Y));
 }
